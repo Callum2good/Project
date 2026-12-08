@@ -1,9 +1,9 @@
 function Workspace() {
-    return (
-        <div className="absolute inset-0 bg-gray-950">
+  return (
+    <div className="absolute inset-0 bg-gray-950">
 
-        </div>
-    );
+    </div>
+  );
 }
 
 export default Workspace
