@@ -4,6 +4,7 @@ import NavBar from "./components/navigationbar";
 import {useState} from "react";
 import GamePanel from "./components/gamepanel";
 import NodeDetailsPanel from "./components/panels/nodepanel";
+import NodeLibraryPanel from "./components/panels/nodelibrarypanel";
 
 function App() {
   const [activeTab, setActiveTab] = useState(null);
@@ -21,12 +22,17 @@ function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
       />
-      {activeTab &&
+      {activeTab && activeTab !== "Nodes" && (
         <GamePanel
           activeTab={activeTab}
           onClose={() => setActiveTab(null)}
         />
-      }
+      )}
+      {activeTab === "Nodes" && (
+        <NodeLibraryPanel
+          onClose={() => setActiveTab(null)}
+        />
+      )}
       <NodeDetailsPanel
         node={selectedNode}
         onClose={() => setSelectedNode(null)}
