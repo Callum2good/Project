@@ -2,11 +2,13 @@ import { useCallback } from "react";
 
 import {
   ReactFlow,
+  ReactFlowProvider,
   Background,
   BackgroundVariant,
   useNodesState,
   useEdgesState,
-  addEdge
+  addEdge,
+  useReactFlow
 } from "@xyflow/react";
 
 import GeneratorNode from "./nodes/generator";
@@ -15,22 +17,10 @@ const nodeTypes = {
   generator: GeneratorNode
 };
 
-const initialNodes = [
-  {
-    id: "generator-1",
-    type: "generator",
-    position: { x: 250, y: 200 },
-    data: {
-      label: "Data Generator",
-      description: "Generates raw data.",
-      output: "10 data/s"
-    }
-  }
-];
-
-function Workspace({ onNodeSelect }) {
-  const [nodes, , onNodesChange] = useNodesState(initialNodes);
+function WorkspaceContent({ onNodeSelect }) {
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const { screenToFlowPosition } = useReactFlow();
   const onConnect = useCallback((connection) => {
     if (connection.source === connection.target) {
       return;
@@ -39,9 +29,43 @@ function Workspace({ onNodeSelect }) {
       addEdge(connection, currentEdges)
     );
   }, [setEdges]);
+  const onDragOver = useCallback((event) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+  }, []);
+
+  const onDrop = useCallback((event) => {
+  event.preventDefault();
+
+  const type = event.dataTransfer.getData("application/reactflow");
+    if (!type) {
+      return;
+    }
+
+    const position = screenToFlowPosition({
+      x: event.clientX,
+      y: event.clientY,
+    });
+
+    const newNode = {
+      id: `${type}-${Date.now()}`,
+      type,
+      position,
+      data: {
+        label: "Data Generator",
+        description: "Generates raw data.",
+        output: "10 data/s",
+      },
+    };
+    setNodes((currentNodes) => currentNodes.concat(newNode));
+  }, [screenToFlowPosition, setNodes]);
 
   return (
-    <div className="absolute inset-0 bg-gray-950">
+    <div 
+      className="absolute inset-0 bg-gray-950"
+      onDrop={onDrop}
+      onDragOver={onDragOver}
+    >
 
       <ReactFlow
         nodes={nodes}
@@ -64,6 +88,14 @@ function Workspace({ onNodeSelect }) {
       </ReactFlow>
 
     </div>
+  );
+}
+
+function Workspace ({onNodeSelect}) {
+  return (
+    <ReactFlowProvider>
+      <WorkspaceContent onNodeSelect={onNodeSelect} />
+    </ReactFlowProvider>
   );
 }
 
