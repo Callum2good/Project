@@ -4,7 +4,7 @@ import SettingsPanel from "./panels/settingspanel";
 
 const PanelComponents = {
 	Research: ResearchPanel,
-	Stattistics: StatisticsPanel,
+	Statistics: StatisticsPanel,
 	Settings: SettingsPanel,
 };
 

@@ -1,10 +1,11 @@
-import {useCallback, useState} from "react";
+import { useCallback } from "react";
 
 import {
   ReactFlow,
   Background,
   BackgroundVariant,
-  applyNodeChanges,
+  useNodesState,
+  useEdgesState,
   addEdge
 } from "@xyflow/react";
 
@@ -18,7 +19,7 @@ const initialNodes = [
   {
     id: "generator-1",
     type: "generator",
-    position: {x: 250, y: 200},
+    position: { x: 250, y: 200 },
     data: {
       label: "Data Generator",
       description: "Generates raw data.",
@@ -27,30 +28,18 @@ const initialNodes = [
   }
 ];
 
-function Workspace () {
-  const [nodes, setNodes] = useState(initialNodes);
-  const [edges, setEdges] = useState([]);
-  
-  const onNodesChange = useCallback((changes) => {
-    setNodes((currentNodes) =>
-        applyNodeChanges(changes, currentNodes)
-    );
-  },[]);
-  
-  const onEdgesChange = useCallback((changes) => {
-    setEdges((currentEdges) =>
-        applyEdgeChanges(changes, currentEdges)
-    );
-  },[]);
-
+function Workspace({ onNodeSelect }) {
+  const [nodes, , onNodesChange] = useNodesState(initialNodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const onConnect = useCallback((connection) => {
-    setEdges((currentEdges) => 
+    setEdges((currentEdges) =>
       addEdge(connection, currentEdges)
     );
-  },[]);
+  }, [setEdges]);
 
   return (
     <div className="absolute inset-0 bg-gray-950">
+
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -58,17 +47,21 @@ function Workspace () {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
+        onNodeClick={(event, node) => {
+          onNodeSelect(node);
+        }}
         fitView
       >
-      <Background
-        variant={BackgroundVariant.Dots}
-        gap={24}
-        size={1}
-        color="#374151"
-      />
+        <Background
+          variant={BackgroundVariant.Dots}
+          gap={24}
+          size={1}
+          color="#374151"
+        />
       </ReactFlow>
+
     </div>
   );
 }
 
-export default Workspace
+export default Workspace;
