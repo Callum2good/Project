@@ -7,9 +7,6 @@ function ResourceBar() {
         <div className="flex gap-3 rounded-lg bg-gray-900/80 border border-blue-800 p-3 text-white">
           <span>0 RP</span>
         </div>
-        <div className="flex gap-3 rounded-lg bg-gray-900/80 border border-yellow-400 p-3 text-white">
-          <span>0 kW</span>
-        </div>
       </div>
     );
 }
