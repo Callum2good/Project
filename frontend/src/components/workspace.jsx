@@ -32,6 +32,9 @@ function Workspace({ onNodeSelect }) {
   const [nodes, , onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const onConnect = useCallback((connection) => {
+    if (connection.source === connection.target) {
+      return;
+    }
     setEdges((currentEdges) =>
       addEdge(connection, currentEdges)
     );
