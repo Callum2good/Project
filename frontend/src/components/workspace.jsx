@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
   ReactFlow,
@@ -17,8 +17,32 @@ const nodeTypes = {
   generator: GeneratorNode
 };
 
-function WorkspaceContent({ onNodeSelect }) {
+function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [notification, setNotification] = useState(null);
+  const generatorCount = nodes.filter(
+    (node) => node.type === "generator"
+  ).length;
+
+  const processorCount = nodes.filter(
+    (node) => node.type === "processor"
+  ).length;
+
+  const exporterCount = nodes.filter(
+    (node) => node.type === "exporter"
+  ).length;
+  useEffect(() => {
+    onNodeCountsChange({
+      generator: generatorCount,
+      processor: processorCount,
+      exporter: exporterCount
+    });
+  }, [
+    generatorCount,
+    processorCount,
+    exporterCount,
+    onNodeCountsChange
+  ]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const { screenToFlowPosition } = useReactFlow();
   const onConnect = useCallback((connection) => {
@@ -33,20 +57,23 @@ function WorkspaceContent({ onNodeSelect }) {
     event.preventDefault();
     event.dataTransfer.dropEffect = "move";
   }, []);
-
   const onDrop = useCallback((event) => {
   event.preventDefault();
-
   const type = event.dataTransfer.getData("application/reactflow");
     if (!type) {
       return;
     }
-
+    const nodeCount = nodes.filter (
+      (node) => node.type === type
+    ).length;
+    if (nodeCount >= 1) {
+      setNotification("You can only have 1 Data Generator.");
+      return;
+    }
     const position = screenToFlowPosition({
       x: event.clientX,
       y: event.clientY,
     });
-
     const newNode = {
       id: `${type}-${Date.now()}`,
       type,
@@ -58,7 +85,7 @@ function WorkspaceContent({ onNodeSelect }) {
       },
     };
     setNodes((currentNodes) => currentNodes.concat(newNode));
-  }, [screenToFlowPosition, setNodes]);
+  }, [screenToFlowPosition, setNodes, nodes]);
 
   return (
     <div 
@@ -66,6 +93,14 @@ function WorkspaceContent({ onNodeSelect }) {
       onDrop={onDrop}
       onDragOver={onDragOver}
     >
+      {notification && (
+        <div className="absolute bottom-24 right-6 z-50 rounded-lg border border-red-800 bg-red-950 px-4 py-3 text-sm text-red-200 shadow-xl">
+          <div className="flex items-center gap-2">
+            <span className="font-semibold">Node limit reached</span>
+          </div>
+          <p className="mt-1">{notification}</p>
+        </div>
+      )}
 
       <ReactFlow
         nodes={nodes}
@@ -91,10 +126,13 @@ function WorkspaceContent({ onNodeSelect }) {
   );
 }
 
-function Workspace ({onNodeSelect}) {
+function Workspace({ onNodeSelect, onNodeCountsChange }) {
   return (
     <ReactFlowProvider>
-      <WorkspaceContent onNodeSelect={onNodeSelect} />
+      <WorkspaceContent
+        onNodeSelect={onNodeSelect}
+        onNodeCountsChange={onNodeCountsChange}
+      />
     </ReactFlowProvider>
   );
 }

@@ -1,4 +1,4 @@
-function NodeLibraryPanel({ onClose }) {
+function NodeLibraryPanel({ onClose, nodeCounts }) {
   return (
     <div className="absolute top-10 left-6 bottom-10 z-30 w-72 overflow-y-auto rounded-xl border border-gray-700 bg-gray-900 text-white shadow-xl">
       <div className="flex items-center justify-between border-b border-gray-700 p-4">
@@ -20,6 +20,9 @@ function NodeLibraryPanel({ onClose }) {
           className="rounded-lg border border-gray-700 bg-gray-800 p-3 hover:cursor-pointer"
         >
           <h3 className="font-medium">Data Generator</h3>
+          <span className="text-xs text-gray-400">
+            {nodeCounts.generator} /1
+          </span>
           <p className="mt-1 text-sm text-gray-400">Produces raw data.</p>
           <span className="mt-2 block text-xs text-green-400">
             Produces: 10 data/s

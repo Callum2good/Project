@@ -9,6 +9,11 @@ import NodeLibraryPanel from "./components/panels/nodelibrarypanel";
 function App() {
   const [activeTab, setActiveTab] = useState(null);
   const [selectedNode, setSelectedNode] = useState(null);
+  const [nodeCounts, setNodeCounts] = useState({
+    generator: 0,
+    processor: 0,
+    exporter: 0,
+  })
   return (
     <main className="relative w-screen h-screen overflow-hidden bg-gray-950">
       <Workspace
@@ -16,6 +21,7 @@ function App() {
           setSelectedNode(node);
           setActiveTab(null);
         }}
+        onNodeCountsChange={setNodeCounts}
       />
       <ResourceBar />
       <NavBar
@@ -31,6 +37,7 @@ function App() {
       {activeTab === "Nodes" && (
         <NodeLibraryPanel
           onClose={() => setActiveTab(null)}
+          nodeCounts={nodeCounts}
         />
       )}
       <NodeDetailsPanel
