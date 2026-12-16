@@ -12,9 +12,13 @@ import {
 } from "@xyflow/react";
 
 import GeneratorNode from "./nodes/generator";
+import ProcessorNode from "./nodes/processor";
+import ExporterNode from "./nodes/exporter";
 
 const nodeTypes = {
-  generator: GeneratorNode
+  generator: GeneratorNode,
+  processor: ProcessorNode,
+  exporter: ExporterNode
 };
 
 function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credits }) {
@@ -97,10 +101,19 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credit
       type,
       position,
       data: {
-        label: "Data Generator",
-        description: "Generates raw data.",
-        output: "10 data/s",
-        purchasePrice: 0
+        label: type === "generator"
+          ? "Data Generator"
+          : "Processor",
+
+        description: type === "generator"
+          ? "Generates raw data."
+          : "Converts raw data into packets.",
+
+        output: type === "generator"
+          ? "10 data/s"
+          : "Packets.",
+
+        purchasePrice: 0,
       },
     };
     setNodes((currentNodes) => currentNodes.concat(newNode));

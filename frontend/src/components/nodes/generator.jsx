@@ -2,7 +2,7 @@ import {Handle, Position} from "@xyflow/react";
 
 function GeneratorNode({data}) {
 	return (
-		<div className="relative w-56 rounded-xl border border-gray-700 bg-gray-900 text-white shadow-lg">
+		<div className="relative w-56 rounded-xl border border-blue-700 bg-gray-900 text-white shadow-lg">
 			<div className="flex items-center justify-between border-b border-gray-700 p-3">
 				<h3 className="font-semibold">{data.label}</h3>
 				<span className="h-2.5 w-2.5 rounded-full bg-green-400" />
@@ -17,10 +17,10 @@ function GeneratorNode({data}) {
 			<Handle
 				type="source"
 				position={Position.Right}
-				className="!h-3 !w-3 !border-2 !border-gray-900 !bg-blue-400"
+				className="!h-3 !w-3 !border-2 !border-gray-900 !bg-green-500"
 			/>
 		</div>
 	);
 }
 
-export default GeneratorNode
+export default GeneratorNode;

@@ -24,8 +24,48 @@ function NodeLibraryPanel({ onClose, nodeCounts }) {
             {nodeCounts.generator} /1
           </span>
           <p className="mt-1 text-sm text-gray-400">Produces raw data.</p>
-          <span className="mt-2 block text-xs text-green-400">
+          <span className="mt-2 block text-xs text-blue-500">
             Produces: 10 data/s
+          </span>
+        </div>
+        <div
+          draggable
+          onDragStart={(event) => {
+            event.dataTransfer.setData(
+              "application/reactflow",
+              "processor"
+            );
+            event.dataTransfer.effectAllowed = "move";
+          }}
+          className="rounded-lg border border-gray-700 bg-gray-800 p-3 hover:cursor-pointer"
+        >
+          <h3 className="font-medium">Processor</h3>
+          <span className="text-xs text-gray-400">
+            {nodeCounts.processor} /1
+          </span>
+          <p className="mt-1 text-sm text-gray-400">Processes raw data into packets.</p>
+          <span className="mt-2 block text-xs text-orange-400">
+            Produces: Packets
+          </span>
+        </div>
+        <div
+          draggable
+          onDragStart={(event) => {
+            event.dataTransfer.setData(
+              "application/reactflow",
+              "exporter"
+            );
+            event.dataTransfer.effectAllowed = "move";
+          }}
+          className="rounded-lg border border-gray-700 bg-gray-800 p-3 hover:cursor-pointer"
+        >
+          <h3 className="font-medium">Exporter</h3>
+          <span className="text-xs text-gray-400">
+            {nodeCounts.exporter} /1
+          </span>
+          <p className="mt-1 text-sm text-gray-400">Exports data and its processed components into credits.</p>
+          <span className="mt-2 block text-xs text-green-400">
+            Produces: Credits
           </span>
         </div>
       </div>
