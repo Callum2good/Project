@@ -1,4 +1,4 @@
-function NodeDetailsPanel({ node, onClose, onSell }) {
+function NodeDetailsPanel({ node, onClose }) {
   if (!node) return null;
 
   return (
@@ -48,8 +48,8 @@ function NodeDetailsPanel({ node, onClose, onSell }) {
 						Sell this node and receive 50% of its original purchase price.
 					</p>
 					<button
-						onClick={onSell}
-						className="mt-3 w-full rounded-lg border border-red-800 bg-red-950 px-3 py-2 text-sm font-medium text-red-300 hover:bg-red-900"
+						onClick={node.sell}
+						className="mt-3 w-full rounded-lg border border-red-800 bg-red-950 px-3 py-2 text-sm font-medium text-red-300 hover:bg-red-900 hover:cursor-pointer"
 					>
 						Sell Node
 					</button>

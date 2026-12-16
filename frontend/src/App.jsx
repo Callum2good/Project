@@ -10,6 +10,14 @@ function App() {
   const [activeTab, setActiveTab] = useState(null);
   const [selectedNode, setSelectedNode] = useState(null);
   const [credits, setCredits] = useState(0);
+  const handleNodeSold = (node) => {
+    const purchasePrice = node.data.purchasePrice ?? 0;
+    const refund = purchasePrice * 0.5;
+
+    setCredits((currentCredits) => currentCredits + refund);
+
+    setSelectedNode(null);
+  };
   const [nodeCounts, setNodeCounts] = useState({
     generator: 0,
     processor: 0,
@@ -23,6 +31,8 @@ function App() {
           setActiveTab(null);
         }}
         onNodeCountsChange={setNodeCounts}
+        onNodeSold={handleNodeSold}
+        credits={credits}
       />
       <ResourceBar credits={credits} />
       <NavBar

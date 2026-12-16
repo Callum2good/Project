@@ -17,8 +17,22 @@ const nodeTypes = {
   generator: GeneratorNode
 };
 
-function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
+function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credits }) {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const sellNode = useCallback((nodeId) => {
+  const nodeToSell = nodes.find((node) => node.id === nodeId);
+    if (!nodeToSell) return;
+    onNodeSold(nodeToSell);
+    setNodes((currentNodes) =>
+      currentNodes.filter((node) => node.id !== nodeId)
+    );
+    setEdges((currentEdges) =>
+      currentEdges.filter(
+        (edge) => edge.source !== nodeId && edge.target !== nodeId
+      )
+    );
+  }, [nodes, onNodeSold, setNodes, setEdges]);
   const [notification, setNotification] = useState(null);
   const generatorCount = nodes.filter(
     (node) => node.type === "generator"
@@ -43,7 +57,6 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
     exporterCount,
     onNodeCountsChange
   ]);
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const { screenToFlowPosition } = useReactFlow();
   const onConnect = useCallback((connection) => {
     if (connection.source === connection.target) {
@@ -70,6 +83,11 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
       setNotification("You can only have 1 Data Generator.");
       return;
     }
+    const purchasePrice = 0;
+    if (credits < purchasePrice) {
+      setNotification("You don't have enough Credits to purchase this node.");
+      return;
+    }
     const position = screenToFlowPosition({
       x: event.clientX,
       y: event.clientY,
@@ -82,6 +100,7 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
         label: "Data Generator",
         description: "Generates raw data.",
         output: "10 data/s",
+        purchasePrice: 0
       },
     };
     setNodes((currentNodes) => currentNodes.concat(newNode));
@@ -123,7 +142,10 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
         onConnect={onConnect}
         defaultViewport={{ x: 0, y: 0, zoom: 0.8 }}
         onNodeClick={(event, node) => {
-          onNodeSelect(node);
+          onNodeSelect({
+            ...node,
+            sell: () => sellNode(node.id)
+          });
         }}
       >
         <Background
@@ -138,12 +160,14 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
   );
 }
 
-function Workspace({ onNodeSelect, onNodeCountsChange }) {
+function Workspace({ onNodeSelect, onNodeCountsChange, onNodeSold, credits }) {
   return (
     <ReactFlowProvider>
       <WorkspaceContent
         onNodeSelect={onNodeSelect}
         onNodeCountsChange={onNodeCountsChange}
+        onNodeSold={onNodeSold}
+        credits={credits}
       />
     </ReactFlowProvider>
   );
