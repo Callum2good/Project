@@ -10,6 +10,10 @@ function App() {
   const [activeTab, setActiveTab] = useState(null);
   const [selectedNode, setSelectedNode] = useState(null);
   const [credits, setCredits] = useState(0);
+  const [totalCreditsEarned, setTotalCreditsEarned] = useState(0);
+  const processorUnlockRequirement = 100;
+  const processorUnlocked =
+    totalCreditsEarned >= processorUnlockRequirement;
   const handleNodeSold = (node) => {
     const purchasePrice = node.data.purchasePrice ?? 0;
     const refund = purchasePrice * 0.5;
@@ -33,6 +37,8 @@ function App() {
         onNodeCountsChange={setNodeCounts}
         onNodeSold={handleNodeSold}
         credits={credits}
+        processorUnlocked={processorUnlocked}
+        totalCreditsEarned={totalCreditsEarned}
       />
       <ResourceBar credits={credits} />
       <NavBar
@@ -49,6 +55,8 @@ function App() {
         <NodeLibraryPanel
           onClose={() => setActiveTab(null)}
           nodeCounts={nodeCounts}
+          processorUnlocked={processorUnlocked}
+          totalCreditsEarned={totalCreditsEarned}
         />
       )}
       <NodeDetailsPanel

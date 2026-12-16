@@ -21,7 +21,7 @@ const nodeTypes = {
   exporter: ExporterNode
 };
 
-function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credits }) {
+function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credits, processorUnlocked }) {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const sellNode = useCallback((nodeId) => {
@@ -104,6 +104,10 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credit
     if (!type) {
       return;
     }
+    if (type === "processor" && !processorUnlocked) {
+      setNotification("The Processor is locked. Earn £100 in total Credits to unlock it.");
+      return;
+    }
     const nodeCount = nodes.filter (
       (node) => node.type === type
     ).length;
@@ -150,7 +154,7 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credit
       },
     };
     setNodes((currentNodes) => currentNodes.concat(newNode));
-  }, [screenToFlowPosition, setNodes, nodes]);
+  }, [screenToFlowPosition, setNodes, nodes, processorUnlocked, credits]);
 
   useEffect(() => {
     if (!notification) {
@@ -206,7 +210,7 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credit
   );
 }
 
-function Workspace({ onNodeSelect, onNodeCountsChange, onNodeSold, credits }) {
+function Workspace({ onNodeSelect, onNodeCountsChange, onNodeSold, credits, processorUnlocked }) {
   return (
     <ReactFlowProvider>
       <WorkspaceContent
@@ -214,6 +218,7 @@ function Workspace({ onNodeSelect, onNodeCountsChange, onNodeSold, credits }) {
         onNodeCountsChange={onNodeCountsChange}
         onNodeSold={onNodeSold}
         credits={credits}
+        processorUnlocked={processorUnlocked}
       />
     </ReactFlowProvider>
   );
