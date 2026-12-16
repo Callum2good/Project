@@ -1,8 +1,8 @@
-function NodeDetailsPanel({ node, onClose }) {
+function NodeDetailsPanel({ node, onClose, onSell }) {
   if (!node) return null;
 
   return (
-		<div className="absolute top-24 right-6 bottom-24 z-30 w-72 overflow-y-auto rounded-xl border border-gray-700 bg-gray-900 text-white shadow-xl">
+		<div className="absolute top-24 right-6 bottom-24 z-30 w-72 overflow-y-auto hide-scrollbar rounded-xl border border-gray-700 bg-gray-900 text-white shadow-xl">
 			<div className="flex items-center justify-between border-b border-gray-700 p-4">
 				<h2 className="font-semibold">
 					{node.data.label}
@@ -38,6 +38,21 @@ function NodeDetailsPanel({ node, onClose }) {
 					<p className="mt-1 text-sm text-gray-500">
 						Upgrades will be implemented later.
 					</p>
+				</section>
+				<section className="border-t border-gray-700 pt-4">
+					<h3 className="text-sm font-semibold text-red-400">
+						Sell Node
+					</h3>
+
+					<p className="mt-1 text-sm text-gray-400">
+						Sell this node and receive 50% of its original purchase price.
+					</p>
+					<button
+						onClick={onSell}
+						className="mt-3 w-full rounded-lg border border-red-800 bg-red-950 px-3 py-2 text-sm font-medium text-red-300 hover:bg-red-900"
+					>
+						Sell Node
+					</button>
 				</section>
 			</div>
 		</div>

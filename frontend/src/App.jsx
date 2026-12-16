@@ -9,6 +9,7 @@ import NodeLibraryPanel from "./components/panels/nodelibrarypanel";
 function App() {
   const [activeTab, setActiveTab] = useState(null);
   const [selectedNode, setSelectedNode] = useState(null);
+  const [credits, setCredits] = useState(0);
   const [nodeCounts, setNodeCounts] = useState({
     generator: 0,
     processor: 0,
@@ -23,7 +24,7 @@ function App() {
         }}
         onNodeCountsChange={setNodeCounts}
       />
-      <ResourceBar />
+      <ResourceBar credits={credits} />
       <NavBar
         activeTab={activeTab}
         setActiveTab={setActiveTab}

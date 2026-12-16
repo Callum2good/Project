@@ -87,6 +87,18 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
     setNodes((currentNodes) => currentNodes.concat(newNode));
   }, [screenToFlowPosition, setNodes, nodes]);
 
+  useEffect(() => {
+    if (!notification) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setNotification(null);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [notification]);
+
   return (
     <div 
       className="absolute inset-0 bg-gray-950"
@@ -109,10 +121,10 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange }) {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
+        defaultViewport={{ x: 0, y: 0, zoom: 0.8 }}
         onNodeClick={(event, node) => {
           onNodeSelect(node);
         }}
-        fitView
       >
         <Background
           variant={BackgroundVariant.Dots}
