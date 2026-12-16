@@ -1,6 +1,6 @@
 function NodeLibraryPanel({ onClose, nodeCounts }) {
   return (
-    <div className="absolute top-10 left-6 bottom-10 z-30 w-72 overflow-y-auto rounded-xl border border-gray-700 bg-gray-900 text-white shadow-xl">
+    <div className="absolute top-10 left-6 bottom-10 z-30 w-72 hide-scrollbar overflow-y-auto rounded-xl border border-gray-700 bg-gray-900 text-white shadow-xl">
       <div className="flex items-center justify-between border-b border-gray-700 p-4">
         <h2 className="font-semibold text-lg">Node Library</h2>
         <button onClick={onClose} className="rounded-md px-2 py-1 text-gray-400 hover:bg-gray-800 hover:text-white">

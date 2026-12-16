@@ -16,7 +16,7 @@ function ExporterNode({data}) {
 				<p className="text-sm text-gray-400">{data.description}</p>
 				<div className="mt-3 border-t border-gray-700 pt-2">
 					<p className="text-xs text-gray-500">Output</p>
-					<p className="text-sm font-medium text-blue-400">{data.output}</p>
+					<p className="text-sm font-medium text-green-400">{data.output}</p>
 				</div>
 			</div>
 		</div>

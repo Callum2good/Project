@@ -63,13 +63,37 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credit
   ]);
   const { screenToFlowPosition } = useReactFlow();
   const onConnect = useCallback((connection) => {
-    if (connection.source === connection.target) {
+    const sourceNode = nodes.find(
+      (node) => node.id === connection.source
+    );
+
+    const targetNode = nodes.find(
+      (node) => node.id === connection.target
+    );
+
+    if (!sourceNode || !targetNode) return;
+
+    const validConnections = [
+      ["generator", "processor"],
+      ["generator", "exporter"],
+      ["processor", "exporter"],
+    ];
+
+    const isValid = validConnections.some(
+      ([source, target]) =>
+        sourceNode.type === source &&
+        targetNode.type === target
+    );
+
+    if (!isValid) {
+      setNotification("These nodes cannot be connected.");
       return;
     }
+
     setEdges((currentEdges) =>
       addEdge(connection, currentEdges)
     );
-  }, [setEdges]);
+  }, [nodes, setEdges]);
   const onDragOver = useCallback((event) => {
     event.preventDefault();
     event.dataTransfer.dropEffect = "move";
@@ -101,17 +125,26 @@ function WorkspaceContent({ onNodeSelect, onNodeCountsChange, onNodeSold, credit
       type,
       position,
       data: {
-        label: type === "generator"
-          ? "Data Generator"
-          : "Processor",
+        label:
+          type === "generator"
+            ? "Data Generator"
+            : type === "processor"
+            ? "Data Processor"
+            : "Data Exporter",
 
-        description: type === "generator"
-          ? "Generates raw data."
-          : "Converts raw data into packets.",
+        description:
+          type === "generator"
+            ? "Generates raw data."
+            : type === "processor"
+            ? "Converts raw data into processed data."
+            : "Sells raw or processed data for Credits.",
 
-        output: type === "generator"
-          ? "10 data/s"
-          : "Packets.",
+        output:
+          type === "generator"
+            ? "10 data/s"
+            : type === "processor"
+            ? "Produces packets"
+            : "Produces Credits",
 
         purchasePrice: 0,
       },
